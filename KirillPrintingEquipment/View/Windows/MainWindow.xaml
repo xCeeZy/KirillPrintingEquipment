@@ -3,10 +3,58 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:KirillPrintingEquipment"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Система управления полиграфическим оборудованием" 
+        Height="700" 
+        Width="1200"
+        MinHeight="600"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource LightBgBrush}">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{StaticResource DarkBrush}">
+            <Grid Margin="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="60"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0"
+                            VerticalAlignment="Center"
+                            Margin="20,0">
+                    <TextBlock x:Name="UserNameTextBlock"
+                               Text="Пользователь"
+                               Foreground="{StaticResource WhiteBrush}"
+                               FontSize="16"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="UserRoleTextBlock"
+                               Text="Роль"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="13"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel x:Name="MenuPanel"
+                            Grid.Row="1"
+                            Margin="0,10,0,0">
+                </StackPanel>
+
+                <Button Grid.Row="2"
+                        Content="Выход"
+                        Style="{StaticResource MenuButton}"
+                        Click="LogoutButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Frame x:Name="MainFrame"
+               Grid.Column="1"
+               NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

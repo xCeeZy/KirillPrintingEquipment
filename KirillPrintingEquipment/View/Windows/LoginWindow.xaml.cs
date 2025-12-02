@@ -1,0 +1,58 @@
+﻿using KirillPrintingEquipment.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace KirillPrintingEquipment.View.Windows
+{
+    public partial class LoginWindow : Window
+    {
+        public LoginWindow()
+        {
+            InitializeComponent();
+        }
+
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            string Login = LoginTextBox.Text.Trim();
+            string Password = PasswordBox.Password;
+
+            if (string.IsNullOrEmpty(Login) || string.IsNullOrEmpty(Password))
+            {
+                MessageBox.Show("Заполните все поля", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            else
+            {
+                Users User = null;
+                foreach (Users UserItem in App.context.Users.ToList())
+                {
+                    if (UserItem.Login == Login && UserItem.Password == Password)
+                    {
+                        User = UserItem;
+                    }
+                }
+
+                if (User != null)
+                {
+                    MainWindow MainWin = new MainWindow(User);
+                    MainWin.Show();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Неверный логин или пароль", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+    }
+}

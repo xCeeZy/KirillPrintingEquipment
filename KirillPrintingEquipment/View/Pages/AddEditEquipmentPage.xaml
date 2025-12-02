@@ -1,0 +1,136 @@
+﻿<Page x:Class="KirillPrintingEquipment.View.Pages.AddEditEquipmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:KirillPrintingEquipment.View.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Background="{StaticResource LightBgBrush}">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" 
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+            <Button Content="← Назад"
+                    Style="{StaticResource PrimaryButton}"
+                    Width="100"
+                    Height="36"
+                    Click="BackButton_Click"/>
+            <TextBlock x:Name="TitleTextBlock"
+                       Text="Добавление оборудования"
+                       Style="{StaticResource TitleText}"
+                       Margin="20,0,0,0"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="{StaticResource WhiteBrush}"
+                CornerRadius="8"
+                BorderBrush="#BDC3C7"
+                BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid Margin="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="400"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="400"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Название оборудования"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="EquipmentNameTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,20" Width="386"/>
+
+                        <TextBlock Text="Категория"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <ComboBox x:Name="CategoryComboBox"
+                                  Style="{StaticResource ModernComboBox}"
+                                  Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Производитель"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <ComboBox x:Name="ManufacturerComboBox"
+                                  Style="{StaticResource ModernComboBox}"
+                                  Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Модель"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="ModelTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Серийный номер"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="SerialNumberTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,20"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Год выпуска"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="YearManufacturedTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Цена"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="PriceTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Количество на складе"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="StockQuantityTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Описание"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="DescriptionTextBox"
+                                 Style="{StaticResource ModernTextBox}"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"
+                                 Height="120"
+                                 VerticalContentAlignment="Top"
+                                 Margin="0,0,0,20"/>
+
+                        <Button Content="Сохранить"
+                                Style="{StaticResource ModernButton}"
+                                Width="200"
+                                Height="40"
+                                HorizontalAlignment="Left"
+                                Click="SaveButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

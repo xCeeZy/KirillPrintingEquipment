@@ -1,0 +1,79 @@
+﻿<Page x:Class="KirillPrintingEquipment.View.Pages.UsersListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:KirillPrintingEquipment.View.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Background="{StaticResource LightBgBrush}">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Управление пользователями"
+                   Style="{StaticResource TitleText}"
+                   VerticalAlignment="Center"/>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+            <Button Content="Добавить пользователя"
+                    Style="{StaticResource ModernButton}"
+                    Width="200"
+                    Click="AddUserButton_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="{StaticResource WhiteBrush}"
+                CornerRadius="8"
+                BorderBrush="#BDC3C7"
+                BorderThickness="1">
+            <DataGrid x:Name="UsersDataGrid"
+                      Style="{StaticResource ModernDataGrid}"
+                      Margin="20">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" 
+                                        Binding="{Binding UserId}" 
+                                        Width="60"/>
+                    <DataGridTextColumn Header="Логин" 
+                                        Binding="{Binding Login}" 
+                                        Width="150"/>
+                    <DataGridTextColumn Header="ФИО" 
+                                        Binding="{Binding FullName}" 
+                                        Width="*"/>
+                    <DataGridTextColumn Header="Роль" 
+                                        Binding="{Binding Roles.RoleName}" 
+                                        Width="150"/>
+                    <DataGridTemplateColumn Header="Действия" Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="Изменить"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Width="80"
+                                            Height="32"
+                                            Margin="0,0,10,0"
+                                            Click="EditButton_Click"
+                                            Tag="{Binding UserId}"/>
+                                    <Button Content="Удалить"
+                                            Style="{StaticResource DangerButton}"
+                                            Width="80"
+                                            Height="32"
+                                            Click="DeleteButton_Click"
+                                            Tag="{Binding UserId}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

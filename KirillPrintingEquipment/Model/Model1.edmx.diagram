@@ -4,11 +4,11 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="5d97f30f3a3245babe00d6007be84427" Name="Diagram1">
+      <Diagram DiagramId="5d97f30f3a3245babe00d6007be84427" Name="Diagram1" ZoomLevel="97">
         <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Clients" Width="1.5" PointX="3" PointY="5.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Equipment" Width="1.5" PointX="5.25" PointY="9.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="KirillPrintingEquipmentModel.EquipmentCategories" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Manufacturers" Width="1.5" PointX="3" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Equipment" Width="1.5" PointX="6.375" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="KirillPrintingEquipmentModel.EquipmentCategories" Width="1.5" PointX="1.375" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Manufacturers" Width="1.5" PointX="3.5" PointY="9.875" IsExpanded="true" />
         <EntityTypeShape EntityType="KirillPrintingEquipmentModel.OrderItems" Width="1.5" PointX="7.5" PointY="1.375" IsExpanded="true" />
         <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Orders" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="KirillPrintingEquipmentModel.Roles" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
